@@ -4,10 +4,11 @@
     ViewData["Title"] = $"Projects - {Model.TeamName}";
 }
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="container">
+<div class="page-header">
     <div>
-        <a asp-controller="Teams" asp-action="Index" class="text-decoration-none">&larr; My teams</a>
-        <h1 class="mt-2">@Model.TeamName projects</h1>
+        <a asp-controller="Teams" asp-action="Index" class="back-link">&larr; My teams</a>
+        <h1>@Model.TeamName projects</h1>
     </div>
     @if (Model.CanCreateProjects)
     {
@@ -17,11 +18,12 @@
 
 @if (Model.Projects.Count == 0)
 {
-    <div class="alert alert-info" role="status">
-        This team does not have any projects yet.
+    <div class="empty-state">
+        <h2>No projects yet</h2>
+        <p>This team does not have any projects yet. Create the first project to give the team's work a home.</p>
         @if (Model.CanCreateProjects)
         {
-            <span>Create the first project to get started.</span>
+            <a asp-action="Create" asp-route-teamId="@Model.TeamId" class="btn btn-primary">Create first project</a>
         }
     </div>
 }
@@ -31,9 +33,11 @@ else
         @foreach (var project in Model.Projects)
         {
             <div class="col-12 col-md-6 col-xl-4">
-                <article class="card h-100 shadow-sm">
+                <article class="card workspace-card">
                     <div class="card-body">
-                        <h2 class="h5 card-title">@project.Name</h2>
+                        <h2 class="h5 card-title">
+                            <a asp-action="Details" asp-route-teamId="@Model.TeamId" asp-route-projectId="@project.Id">@project.Name</a>
+                        </h2>
                         @if (!string.IsNullOrWhiteSpace(project.Description))
                         {
                             <p class="card-text">@project.Description</p>
@@ -43,12 +47,14 @@ else
                             <p class="card-text text-muted">No description provided.</p>
                         }
                     </div>
-                    <div class="card-footer bg-transparent small text-muted">
-                        <div>Owner: @project.OwnerName</div>
-                        <div>Tasks: @project.TaskCount</div>
+                    <div class="card-footer">
+                        <div class="item-meta">
+                            <span>@project.OwnerName</span>
+                            <span>@project.TaskCount tasks</span>
+                        </div>
                         @if (project.Deadline.HasValue)
                         {
-                            <div>Deadline: @project.Deadline.Value.ToString("d")</div>
+                            <div class="small text-muted mt-2">Due @project.Deadline.Value.ToString("MMM d, yyyy")</div>
                         }
                     </div>
                 </article>
@@ -56,3 +62,4 @@ else
         }
     </div>
 }
+</div>

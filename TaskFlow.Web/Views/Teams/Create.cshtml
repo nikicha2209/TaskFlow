@@ -4,10 +4,13 @@
     ViewData["Title"] = "Create team";
 }
 
+<div class="container">
 <div class="row justify-content-center">
     <div class="col-12 col-lg-7">
+        <a asp-action="Index" class="back-link">&larr; Back to my teams</a>
+        <div class="form-panel">
         <h1>Create a team</h1>
-        <p class="text-muted">You will become the owner of this team.</p>
+        <p class="text-muted mb-4">You will become the owner of this team.</p>
 
         <form asp-action="Create" method="post">
             <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
@@ -27,7 +30,9 @@
             <button type="submit" class="btn btn-primary">Create team</button>
             <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
         </form>
+        </div>
     </div>
+</div>
 </div>
 
 @section Scripts {

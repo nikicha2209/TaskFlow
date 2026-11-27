@@ -1,21 +1,24 @@
-@model TaskFlow.Web.ViewModels.Teams.TeamIndexViewModel
+    @model TaskFlow.Web.ViewModels.Teams.TeamIndexViewModel
 
 @{
     ViewData["Title"] = "My teams";
 }
 
-<div class="d-flex justify-content-between align-items-center mb-4">
+<div class="container">
+<div class="page-header">
     <div>
         <h1>My teams</h1>
-        <p class="text-muted mb-0">Teams you own or are a member of.</p>
+        <p>Teams you own or belong to.</p>
     </div>
     <a asp-action="Create" class="btn btn-primary">Create team</a>
 </div>
 
 @if (Model.Teams.Count == 0)
 {
-    <div class="alert alert-info" role="status">
-        You are not a member of any teams yet. Create one to get started.
+    <div class="empty-state">
+        <h2>No teams yet</h2>
+        <p>You are not part of any teams yet. Create a team to bring your people and projects together.</p>
+        <a asp-action="Create" class="btn btn-primary">Create your first team</a>
     </div>
 }
 else
@@ -24,7 +27,7 @@ else
         @foreach (var team in Model.Teams)
         {
             <div class="col-12 col-md-6 col-xl-4">
-                <article class="card h-100 shadow-sm">
+                <article class="card workspace-card">
                     <div class="card-body">
                         <h2 class="h5 card-title">@team.Name</h2>
                         @if (!string.IsNullOrWhiteSpace(team.Description))
@@ -35,16 +38,18 @@ else
                         {
                             <p class="card-text text-muted">No description provided.</p>
                         }
-                        <div class="small text-muted">
-                            <span>Role: @team.Role</span>
-                            <span class="ms-3">Members: @team.MemberCount</span>
+                        <div class="item-meta mt-3">
+                            <span>@team.Role</span>
+                            <span>@team.MemberCount members</span>
                         </div>
                     </div>
-                    <div class="card-footer bg-transparent">
-                        <a asp-controller="Projects" asp-action="Index" asp-route-teamId="@team.Id" class="btn btn-outline-primary btn-sm">View projects</a>
+                    <div class="card-footer d-flex flex-wrap justify-content-between align-items-center gap-2">
+                        <span class="small text-muted">Created @team.CreatedOn.ToString("MMM d, yyyy")</span>
+                        <a asp-controller="Projects" asp-action="Index" asp-route-teamId="@team.Id" class="btn btn-outline-primary btn-sm">View projects <span aria-hidden="true">&rarr;</span></a>
                     </div>
                 </article>
             </div>
         }
     </div>
 }
+</div>
