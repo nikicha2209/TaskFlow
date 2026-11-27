@@ -80,6 +80,52 @@ public class ProjectService(
                 cancellationToken);
     }
 
+    public async Task<ProjectDetailsViewModel?> GetProjectDetailsAsync(
+        int teamId,
+        int projectId,
+        string userId,
+        CancellationToken cancellationToken = default)
+    {
+        ArgumentException.ThrowIfNullOrWhiteSpace(userId);
+
+        return await projectRepository
+            .GetAllAttached()
+            .AsNoTracking()
+            .Where(project => project.Id == projectId
+                              && project.TeamId == teamId
+                              && project.Team.Members.Any(member => member.UserId == userId))
+            .Select(project => new ProjectDetailsViewModel
+            {
+                Id = project.Id,
+                TeamId = project.TeamId,
+                TeamName = project.Team.Name,
+                Name = project.Name,
+                Description = project.Description,
+                OwnerName = project.Owner.FirstName + " " + project.Owner.LastName,
+                Deadline = project.Deadline,
+                CreatedOn = project.CreatedOn,
+                UpdatedOn = project.UpdatedOn,
+                CanCreateTasks = true,
+                Tasks = project.Tasks
+                    .OrderBy(task => task.DueDate)
+                    .ThenBy(task => task.Title)
+                    .Select(task => new ProjectTaskItemViewModel
+                    {
+                        Id = task.Id,
+                        Title = task.Title,
+                        Status = task.Status,
+                        Priority = task.Priority,
+                        DueDate = task.DueDate,
+                        AssigneeName = task.Assignee == null
+                            ? null
+                            : task.Assignee.FirstName + " " + task.Assignee.LastName,
+                        CanDelete = task.CreatedById == userId || project.Team.Members.Any(member => member.UserId == userId && (member.Role == TeamRole.Owner || member.Role == TeamRole.Manager))
+                    })
+                    .ToArray()
+            })
+            .SingleOrDefaultAsync(cancellationToken);
+    }
+
     public async Task<int?> CreateProjectAsync(
         int teamId,
         string ownerId,

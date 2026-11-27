@@ -9,6 +9,12 @@ public interface IProjectService
         string userId,
         CancellationToken cancellationToken = default);
 
+    Task<ProjectDetailsViewModel?> GetProjectDetailsAsync(
+        int teamId,
+        int projectId,
+        string userId,
+        CancellationToken cancellationToken = default);
+
     Task<bool> CanManageProjectsAsync(
         int teamId,
         string userId,

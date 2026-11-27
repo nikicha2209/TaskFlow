@@ -1,0 +1,46 @@
+using TaskFlow.Data.Models.Enums;
+
+namespace TaskFlow.Web.ViewModels.Projects;
+
+public class ProjectDetailsViewModel
+{
+    public int Id { get; set; }
+
+    public int TeamId { get; set; }
+
+    public string TeamName { get; set; } = string.Empty;
+
+    public string Name { get; set; } = string.Empty;
+
+    public string? Description { get; set; }
+
+    public string OwnerName { get; set; } = string.Empty;
+
+    public DateTime? Deadline { get; set; }
+
+    public DateTime CreatedOn { get; set; }
+
+    public DateTime? UpdatedOn { get; set; }
+
+    public bool CanCreateTasks { get; set; }
+
+    public IReadOnlyCollection<ProjectTaskItemViewModel> Tasks { get; set; }
+        = Array.Empty<ProjectTaskItemViewModel>();
+}
+
+public class ProjectTaskItemViewModel
+{
+    public int Id { get; set; }
+
+    public string Title { get; set; } = string.Empty;
+
+    public TaskItemStatus Status { get; set; }
+
+    public TaskPriority Priority { get; set; }
+
+    public DateTime? DueDate { get; set; }
+
+    public string? AssigneeName { get; set; }
+
+    public bool CanDelete { get; set; }
+}

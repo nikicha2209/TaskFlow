@@ -1,0 +1,33 @@
+@using Microsoft.AspNetCore.Mvc.Rendering
+@model TaskFlow.Web.ViewModels.Tasks.TaskCreateInputModel
+
+@{
+    ViewData["Title"] = "Edit task";
+    int teamId = (int)ViewData["TeamId"]!;
+    int projectId = (int)ViewData["ProjectId"]!;
+    int taskId = (int)ViewData["TaskId"]!;
+    IEnumerable<SelectListItem> assigneeOptions = (IEnumerable<SelectListItem>)ViewData["AssigneeOptions"]!;
+}
+
+<div class="container">
+<div class="row justify-content-center"><div class="col-12 col-lg-7">
+    <a asp-controller="Projects" asp-action="Details" asp-route-teamId="@teamId" asp-route-projectId="@projectId" class="back-link">&larr; Back to project</a>
+    <div class="form-panel">
+        <h1>Edit task</h1>
+        <form asp-action="Edit" asp-route-teamId="@teamId" asp-route-projectId="@projectId" asp-route-taskId="@taskId" method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+            <div class="mb-3"><label asp-for="Title" class="form-label"></label><input asp-for="Title" class="form-control" /><span asp-validation-for="Title" class="text-danger"></span></div>
+            <div class="mb-3"><label asp-for="Description" class="form-label"></label><textarea asp-for="Description" class="form-control" rows="4"></textarea><span asp-validation-for="Description" class="text-danger"></span></div>
+            <div class="row">
+                <div class="col-md-6 mb-3"><label asp-for="Status" class="form-label"></label><select asp-for="Status" asp-items="Html.GetEnumSelectList<TaskFlow.Data.Models.Enums.TaskItemStatus>()" class="form-select"></select><span asp-validation-for="Status" class="text-danger"></span></div>
+                <div class="col-md-6 mb-3"><label asp-for="Priority" class="form-label"></label><select asp-for="Priority" asp-items="Html.GetEnumSelectList<TaskFlow.Data.Models.Enums.TaskPriority>()" class="form-select"></select><span asp-validation-for="Priority" class="text-danger"></span></div>
+            </div>
+            <div class="mb-3"><label asp-for="DueDate" class="form-label"></label><input asp-for="DueDate" class="form-control" /><span asp-validation-for="DueDate" class="text-danger"></span></div>
+            <div class="mb-3"><label asp-for="AssigneeId" class="form-label"></label><select asp-for="AssigneeId" asp-items="assigneeOptions" class="form-select"><option value="">Unassigned</option></select><span asp-validation-for="AssigneeId" class="text-danger"></span></div>
+            <button type="submit" class="btn btn-primary">Save changes</button>
+            <a asp-controller="Projects" asp-action="Details" asp-route-teamId="@teamId" asp-route-projectId="@projectId" class="btn btn-outline-secondary">Cancel</a>
+        </form>
+    </div>
+</div></div></div>
+
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

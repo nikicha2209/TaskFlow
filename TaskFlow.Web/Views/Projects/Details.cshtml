@@ -1,0 +1,83 @@
+@model TaskFlow.Web.ViewModels.Projects.ProjectDetailsViewModel
+
+@{
+    ViewData["Title"] = Model.Name;
+}
+
+<div class="container">
+<div class="mb-4">
+    <a asp-action="Index" asp-route-teamId="@Model.TeamId" class="back-link">&larr; @Model.TeamName projects</a>
+</div>
+
+<div class="row g-4">
+    <section class="col-12 col-lg-8" aria-label="Project tasks">
+        <div class="project-header mb-4">
+            <h1>@Model.Name</h1>
+            <p class="mb-0">@(string.IsNullOrWhiteSpace(Model.Description) ? "No description provided." : Model.Description)</p>
+        </div>
+        <div class="mt-4">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+                <h2 class="h4 mb-0">Tasks</h2>
+                @if (Model.CanCreateTasks)
+                {
+                        <a asp-controller="Tasks" asp-action="Create" asp-route-teamId="@Model.TeamId" asp-route-projectId="@Model.Id" class="btn btn-primary btn-sm">Add task</a>
+                }
+            </div>
+            @if (Model.Tasks.Count == 0)
+            {
+                <div class="alert alert-info" role="status">This project does not have any tasks yet.</div>
+            }
+            else
+            {
+                <div class="list-group">
+                    @foreach (var task in Model.Tasks)
+                    {
+                        <div class="list-group-item task-row d-flex flex-wrap justify-content-between align-items-center gap-2">
+                            <div>
+                                <span class="fw-semibold">@task.Title</span>
+                                <div class="small text-muted">Assigned to: @(task.AssigneeName ?? "Unassigned")</div>
+                            </div>
+                            <div class="d-flex flex-wrap align-items-center gap-2">
+                                @if (task.DueDate.HasValue)
+                                {
+                                    <span class="small text-muted">Due @task.DueDate.Value.ToString("MMM d")</span>
+                                }
+                                <span class="task-tag">@task.Status</span>
+                                <span class="task-tag task-priority">@task.Priority</span>
+                                <a asp-controller="Tasks" asp-action="Edit" asp-route-teamId="@Model.TeamId" asp-route-projectId="@Model.Id" asp-route-taskId="@task.Id" class="btn btn-outline-primary btn-sm">Edit</a>
+                                @if (task.CanDelete)
+                                {
+                                    <form asp-controller="Tasks" asp-action="Delete" asp-route-teamId="@Model.TeamId" asp-route-projectId="@Model.Id" asp-route-taskId="@task.Id" method="post" onsubmit="return confirm('Delete this task?');">
+                                        <button type="submit" class="btn btn-outline-danger btn-sm">Delete</button>
+                                    </form>
+                                }
+                            </div>
+                        </div>
+                    }
+                </div>
+            }
+        </div>
+    </section>
+
+    <aside class="col-12 col-lg-4" aria-label="Project information">
+        <div class="info-panel">
+                <h2 class="h5">Project information</h2>
+                <dl class="mb-0">
+                    <dt>Team</dt>
+                    <dd>@Model.TeamName</dd>
+                    <dt>Owner</dt>
+                    <dd>@Model.OwnerName</dd>
+                    <dt>Deadline</dt>
+                    <dd>@(Model.Deadline?.ToString("d") ?? "Not set")</dd>
+                    <dt>Created</dt>
+                    <dd>@Model.CreatedOn.ToString("d")</dd>
+                    @if (Model.UpdatedOn.HasValue)
+                    {
+                        <dt>Last updated</dt>
+                        <dd>@Model.UpdatedOn.Value.ToString("d")</dd>
+                    }
+                </dl>
+        </div>
+    </aside>
+</div>
+</div>
