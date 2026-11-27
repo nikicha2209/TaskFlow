@@ -6,7 +6,7 @@ namespace TaskFlow.Web.ViewModels.Projects;
 public class ProjectCreateInputModel
 {
     [Required]
-    [StringLength(ValidationConstants.Project.NameMaxLength)]
+    [StringLength(ValidationConstants.Project.NameMaxLength, MinimumLength = ValidationConstants.Project.NameMinLength)]
     [Display(Name = "Project name")]
     public string Name { get; set; } = string.Empty;
 

@@ -73,12 +73,12 @@ public class RegisterModel : PageModel
     public class InputModel
     {
         [Required]
-        [StringLength(ValidationConstants.User.NameMaxLength)]
+        [StringLength(ValidationConstants.User.NameMaxLength, MinimumLength = ValidationConstants.User.NameMinLength)]
         [Display(Name = "First name")]
         public string FirstName { get; set; } = default!;
 
         [Required]
-        [StringLength(ValidationConstants.User.NameMaxLength)]
+        [StringLength(ValidationConstants.User.NameMaxLength, MinimumLength = ValidationConstants.User.NameMinLength)]
         [Display(Name = "Last name")]
         public string LastName { get; set; } = default!;
 

@@ -6,7 +6,7 @@ namespace TaskFlow.Web.ViewModels.Teams;
 public class TeamCreateInputModel
 {
     [Required]
-    [StringLength(ValidationConstants.Team.NameMaxLength)]
+    [StringLength(ValidationConstants.Team.NameMaxLength, MinimumLength = ValidationConstants.Team.NameMinLength)]
     [Display(Name = "Team name")]
     public string Name { get; set; } = string.Empty;
 
