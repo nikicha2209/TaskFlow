@@ -46,6 +46,10 @@ else
                     <div class="card-footer d-flex flex-wrap justify-content-between align-items-center gap-2">
                         <span class="small text-muted">Created @team.CreatedOn.ToString("MMM d, yyyy")</span>
                         <a asp-controller="Projects" asp-action="Index" asp-route-teamId="@team.Id" class="btn btn-outline-primary btn-sm">View projects <span aria-hidden="true">&rarr;</span></a>
+                        @if (team.Role == TaskFlow.Data.Models.Enums.TeamRole.Owner || team.Role == TaskFlow.Data.Models.Enums.TeamRole.Manager)
+                        {
+                            <a asp-action="Members" asp-route-teamId="@team.Id" class="btn btn-outline-secondary btn-sm">Members</a>
+                        }
                     </div>
                 </article>
             </div>

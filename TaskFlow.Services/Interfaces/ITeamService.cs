@@ -12,4 +12,23 @@ public interface ITeamService
         TeamCreateInputModel inputModel,
         string ownerId,
         CancellationToken cancellationToken = default);
+
+    Task<TeamMembersViewModel?> GetMembersAsync(
+        int teamId,
+        string userId,
+        CancellationToken cancellationToken = default);
+
+    Task<AddTeamMemberResult> AddMemberAsync(
+        int teamId,
+        string requesterId,
+        AddTeamMemberInputModel inputModel,
+        CancellationToken cancellationToken = default);
+}
+
+public enum AddTeamMemberResult
+{
+    Added,
+    TeamNotFoundOrForbidden,
+    UserNotFound,
+    AlreadyMember
 }

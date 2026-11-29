@@ -1,0 +1,56 @@
+@model TaskFlow.Web.ViewModels.Teams.TeamMembersViewModel
+
+@{
+    ViewData["Title"] = $"Members - {Model.TeamName}";
+}
+
+<div class="container">
+    <a asp-action="Index" class="back-link">&larr; Back to my teams</a>
+    <div class="page-header">
+        <div>
+            <h1>@Model.TeamName members</h1>
+            <p>@Model.Members.Count team members</p>
+        </div>
+    </div>
+
+    @if (Model.CanManageMembers)
+    {
+        <section class="form-panel mb-4" aria-labelledby="add-member-heading">
+            <h2 id="add-member-heading" class="h5">Add a team member</h2>
+            <p class="text-muted">Enter the email address used for their TaskFlow account.</p>
+            <form asp-action="AddMember" asp-route-teamId="@Model.TeamId" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                <div class="row align-items-end g-3">
+                    <div class="col-12 col-md-8">
+                        <label asp-for="AddMember.Email" class="form-label"></label>
+                        <input asp-for="AddMember.Email" class="form-control" type="email" autocomplete="email" />
+                        <span asp-validation-for="AddMember.Email" class="text-danger"></span>
+                    </div>
+                    <div class="col-12 col-md-4">
+                        <button type="submit" class="btn btn-primary">Add member</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+    }
+
+    <div class="list-group">
+        @foreach (var member in Model.Members)
+        {
+            <div class="list-group-item d-flex flex-wrap justify-content-between align-items-center gap-2">
+                <div>
+                    <div class="fw-semibold">@member.Name</div>
+                    <div class="small text-muted">@member.Email</div>
+                </div>
+                <div class="d-flex align-items-center gap-3">
+                    <span class="task-tag">@member.Role</span>
+                    <span class="small text-muted">Joined @member.JoinedOn.ToString("MMM d, yyyy")</span>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

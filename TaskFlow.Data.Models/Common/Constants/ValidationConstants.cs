@@ -10,6 +10,7 @@ public static class ValidationConstants
 
     public static class Identity
     {
+        public const int EmailMaxLength = 256;
         public const int PasswordMaxLength = 100;
     }
 
