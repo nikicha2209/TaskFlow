@@ -23,7 +23,12 @@ public class TaskCommentService(ITaskRepository taskRepository, ICommentReposito
                 {
                     AuthorName = comment.Author.FirstName + " " + comment.Author.LastName,
                     Content = comment.Content, CreatedOn = comment.CreatedOn
-                }).ToArray()
+                }).ToArray(),
+                Subtasks = task.Subtasks.OrderBy(subtask => subtask.IsCompleted).ThenBy(subtask => subtask.CreatedOn)
+                    .Select(subtask => new SubtaskListItemViewModel
+                    {
+                        Id = subtask.Id, Title = subtask.Title, Description = subtask.Description, IsCompleted = subtask.IsCompleted
+                    }).ToArray()
             }).SingleOrDefaultAsync(cancellationToken);
     }
 

@@ -16,6 +16,16 @@ public class TaskDetailsViewModel
     public string? AssigneeName { get; set; }
     public CommentCreateInputModel NewComment { get; set; } = new();
     public IReadOnlyCollection<CommentListItemViewModel> Comments { get; set; } = Array.Empty<CommentListItemViewModel>();
+    public SubtaskCreateInputModel NewSubtask { get; set; } = new();
+    public IReadOnlyCollection<SubtaskListItemViewModel> Subtasks { get; set; } = Array.Empty<SubtaskListItemViewModel>();
+}
+
+public class SubtaskListItemViewModel
+{
+    public int Id { get; set; }
+    public string Title { get; set; } = string.Empty;
+    public string? Description { get; set; }
+    public bool IsCompleted { get; set; }
 }
 
 public class CommentListItemViewModel

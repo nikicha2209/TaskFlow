@@ -18,9 +18,7 @@
             {
                 <article class="comment-card mb-3"><div class="d-flex justify-content-between gap-3"><strong>@comment.AuthorName</strong><time class="small text-muted">@comment.CreatedOn.ToString("MMM d, yyyy HH:mm")</time></div><p class="mb-0 mt-2">@comment.Content</p></article>
             }
-        </section>
-        <section class="col-12 col-lg-5">
-            <div class="form-panel">
+            <div class="form-panel mt-4">
                 <h2 class="h5">Add a comment</h2>
                 <form asp-action="Add" asp-route-teamId="@Model.TeamId" asp-route-projectId="@Model.ProjectId" asp-route-taskId="@Model.Id" method="post">
                     <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
@@ -31,6 +29,38 @@
                 </form>
             </div>
         </section>
+        <section class="col-12 col-lg-5">
+        <div class="form-panel">
+            <h2 class="h5">Subtasks</h2>
+            @if (Model.Subtasks.Count == 0)
+            {
+                <p class="text-muted">Break this task into smaller steps.</p>
+            }
+            @foreach (var subtask in Model.Subtasks)
+            {
+                <div class="subtask-row">
+                    <form asp-controller="Subtasks" asp-action="SetCompletion" asp-route-teamId="@Model.TeamId" asp-route-projectId="@Model.ProjectId" asp-route-taskId="@Model.Id" asp-route-subtaskId="@subtask.Id" method="post" class="d-flex align-items-start gap-2 flex-grow-1">
+                        <input type="hidden" name="isCompleted" value="@(!subtask.IsCompleted)" />
+                        <button type="submit" class="btn btn-sm @(subtask.IsCompleted ? "btn-outline-secondary" : "btn-outline-primary")">@(subtask.IsCompleted ? "Reopen" : "Complete")</button>
+                        <span class="@(subtask.IsCompleted ? "text-decoration-line-through text-muted" : "")">
+                            <strong>@subtask.Title</strong>
+                            @if (!string.IsNullOrWhiteSpace(subtask.Description)) { <span class="d-block small text-muted">@subtask.Description</span> }
+                        </span>
+                    </form>
+                    <form asp-controller="Subtasks" asp-action="Delete" asp-route-teamId="@Model.TeamId" asp-route-projectId="@Model.ProjectId" asp-route-taskId="@Model.Id" asp-route-subtaskId="@subtask.Id" method="post">
+                        <button type="submit" class="btn btn-sm btn-outline-danger" aria-label="Delete @subtask.Title">Delete</button>
+                    </form>
+                </div>
+            }
+            <hr />
+            <form asp-controller="Subtasks" asp-action="Create" asp-route-teamId="@Model.TeamId" asp-route-projectId="@Model.ProjectId" asp-route-taskId="@Model.Id" method="post">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+                <div class="mb-2"><label asp-for="NewSubtask.Title" class="form-label"></label><input asp-for="NewSubtask.Title" class="form-control" /><span asp-validation-for="NewSubtask.Title" class="text-danger"></span></div>
+                <div class="mb-2"><label asp-for="NewSubtask.Description" class="form-label"></label><textarea asp-for="NewSubtask.Description" class="form-control" rows="2"></textarea><span asp-validation-for="NewSubtask.Description" class="text-danger"></span></div>
+                <button type="submit" class="btn btn-primary">Add subtask</button>
+            </form>
+        </div>
+    </section>
     </div>
 </div>
 @section Scripts { <partial name="_ValidationScriptsPartial" /> }

@@ -93,6 +93,7 @@ textarea.form-control { min-height: 110px; }
 .task-tag { display: inline-block; padding: .2rem .45rem; border-radius: .3rem; color: #435a70; background: #eef2f5; font-size: .78rem; font-weight: 600; }
 .task-priority { color: #8a5a31; background: #f7efe5; }
 .comment-card { padding: 1rem; border: 1px solid #eee9dc; border-radius: .55rem; background: #fff; }
+.subtask-row { display: flex; align-items: center; gap: .5rem; padding-block: .65rem; border-bottom: 1px solid #f1eee7; }
 
 .alert-info { color: #3d5266; border-color: #d7e2ea; background: #f2f6f8; }
 

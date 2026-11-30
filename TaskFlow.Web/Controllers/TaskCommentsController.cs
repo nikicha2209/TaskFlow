@@ -21,7 +21,7 @@ public class TaskCommentsController(ITaskCommentService commentService) : Contro
 
     [HttpPost("comments")]
     [ValidateAntiForgeryToken]
-    public async Task<IActionResult> Add(int teamId, int projectId, int taskId, TaskDetailsViewModel model, CancellationToken cancellationToken)
+    public async Task<IActionResult> Add(int teamId, int projectId, int taskId, [Bind(Prefix = "NewComment")] CommentCreateInputModel inputModel, CancellationToken cancellationToken)
     {
         string? userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         if (string.IsNullOrWhiteSpace(userId)) return Challenge();
@@ -29,11 +29,11 @@ public class TaskCommentsController(ITaskCommentService commentService) : Contro
         {
             TaskDetailsViewModel? page = await commentService.GetTaskDetailsAsync(teamId, projectId, taskId, userId, cancellationToken);
             if (page is null) return NotFound();
-            page.NewComment = model.NewComment;
+            page.NewComment = inputModel;
             return View("Details", page);
         }
 
-        bool added = await commentService.AddCommentAsync(teamId, projectId, taskId, userId, model.NewComment, cancellationToken);
+        bool added = await commentService.AddCommentAsync(teamId, projectId, taskId, userId, inputModel, cancellationToken);
         if (!added) return NotFound();
         return RedirectToAction(nameof(Details), new { teamId, projectId, taskId });
     }
