@@ -25,6 +25,21 @@ public class ProjectsController(IProjectService projectService) : Controller
         return viewModel is null ? NotFound() : View(viewModel);
     }
 
+    [HttpGet("{projectId:int}")]
+    public async Task<IActionResult> Details(int teamId, int projectId, CancellationToken cancellationToken)
+    {
+        string? userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
+        if (string.IsNullOrWhiteSpace(userId))
+        {
+            return Challenge();
+        }
+
+        ProjectDetailsViewModel? viewModel = await projectService
+            .GetProjectDetailsAsync(teamId, projectId, userId, cancellationToken);
+
+        return viewModel is null ? NotFound() : View(viewModel);
+    }
+
     [HttpGet("create")]
     public async Task<IActionResult> Create(int teamId, CancellationToken cancellationToken)
     {

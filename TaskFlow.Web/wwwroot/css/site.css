@@ -58,6 +58,13 @@ a:hover { color: #203b5b; }
 .empty-state p { max-width: 440px; margin: 0 auto 1.1rem; color: #657181; }
 
 .form-panel { max-width: 720px; margin-inline: auto; padding: clamp(1.25rem, 4vw, 2rem); }
+.identity-page { padding-block: clamp(1rem, 5vh, 3.5rem); }
+.identity-panel { padding: clamp(1.5rem, 5vw, 2.25rem); border: 1px solid #eee9dc; border-radius: .7rem; background: #fff; box-shadow: 0 .25rem 1rem rgba(32,59,91,.045); }
+.identity-panel h1 { margin-bottom: .5rem; font-size: clamp(1.7rem, 4vw, 2.1rem); }
+.identity-panel .form-floating > .form-control { min-height: 58px; }
+.identity-links { display: flex; flex-wrap: wrap; gap: .5rem 1rem; font-size: .9rem; }
+.identity-links a { text-decoration: none; }
+.identity-links a:hover { text-decoration: underline; }
 .form-label { color: #34445a; font-weight: 600; }
 .form-control, .form-select { min-height: 44px; border-color: #d8dde4; border-radius: .45rem; }
 textarea.form-control { min-height: 110px; }
@@ -85,6 +92,7 @@ textarea.form-control { min-height: 110px; }
 .task-row + .task-row { margin-top: .5rem; }
 .task-tag { display: inline-block; padding: .2rem .45rem; border-radius: .3rem; color: #435a70; background: #eef2f5; font-size: .78rem; font-weight: 600; }
 .task-priority { color: #8a5a31; background: #f7efe5; }
+.comment-card { padding: 1rem; border: 1px solid #eee9dc; border-radius: .55rem; background: #fff; }
 
 .alert-info { color: #3d5266; border-color: #d7e2ea; background: #f2f6f8; }
 

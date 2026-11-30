@@ -1,0 +1,36 @@
+@model TaskFlow.Web.ViewModels.Tasks.TaskDetailsViewModel
+@{
+    ViewData["Title"] = Model.Title;
+}
+<div class="container">
+    <a asp-controller="Projects" asp-action="Details" asp-route-teamId="@Model.TeamId" asp-route-projectId="@Model.ProjectId" class="back-link">&larr; @Model.ProjectName</a>
+    <section class="project-header mb-4">
+        <h1>@Model.Title</h1>
+        <p>@(string.IsNullOrWhiteSpace(Model.Description) ? "No description provided." : Model.Description)</p>
+        <div class="item-meta"><span>@Model.Status</span><span>@Model.Priority</span><span>Assigned to: @(Model.AssigneeName ?? "Unassigned")</span></div>
+        @if (Model.DueDate.HasValue) { <p class="small text-muted mb-0 mt-2">Due @Model.DueDate.Value.ToString("MMM d, yyyy")</p> }
+    </section>
+    <div class="row g-4">
+        <section class="col-12 col-lg-7">
+            <h2 class="h4 mb-3">Comments</h2>
+            @if (Model.Comments.Count == 0) { <p class="text-muted">No comments yet.</p> }
+            @foreach (var comment in Model.Comments)
+            {
+                <article class="comment-card mb-3"><div class="d-flex justify-content-between gap-3"><strong>@comment.AuthorName</strong><time class="small text-muted">@comment.CreatedOn.ToString("MMM d, yyyy HH:mm")</time></div><p class="mb-0 mt-2">@comment.Content</p></article>
+            }
+        </section>
+        <section class="col-12 col-lg-5">
+            <div class="form-panel">
+                <h2 class="h5">Add a comment</h2>
+                <form asp-action="Add" asp-route-teamId="@Model.TeamId" asp-route-projectId="@Model.ProjectId" asp-route-taskId="@Model.Id" method="post">
+                    <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
+                    <label asp-for="NewComment.Content" class="form-label"></label>
+                    <textarea asp-for="NewComment.Content" class="form-control" rows="4"></textarea>
+                    <span asp-validation-for="NewComment.Content" class="text-danger"></span>
+                    <button type="submit" class="btn btn-primary mt-3">Post comment</button>
+                </form>
+            </div>
+        </section>
+    </div>
+</div>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }
