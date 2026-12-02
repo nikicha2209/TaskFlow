@@ -1,4 +1,5 @@
 using TaskFlow.Web.ViewModels.Projects;
+using TaskFlow.Data.Models.Enums;
 
 namespace TaskFlow.Services.Interfaces;
 
@@ -13,6 +14,8 @@ public interface IProjectService
         int teamId,
         int projectId,
         string userId,
+        TaskItemStatus? status = null,
+        TaskPriority? priority = null,
         CancellationToken cancellationToken = default);
 
     Task<bool> CanManageProjectsAsync(

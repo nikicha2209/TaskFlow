@@ -84,6 +84,8 @@ public class ProjectService(
         int teamId,
         int projectId,
         string userId,
+        TaskItemStatus? status = null,
+        TaskPriority? priority = null,
         CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(userId);
@@ -106,7 +108,11 @@ public class ProjectService(
                 CreatedOn = project.CreatedOn,
                 UpdatedOn = project.UpdatedOn,
                 CanCreateTasks = true,
+                StatusFilter = status,
+                PriorityFilter = priority,
                 Tasks = project.Tasks
+                    .Where(task => (!status.HasValue || task.Status == status.Value)
+                        && (!priority.HasValue || task.Priority == priority.Value))
                     .OrderBy(task => task.DueDate)
                     .ThenBy(task => task.Title)
                     .Select(task => new ProjectTaskItemViewModel

@@ -26,7 +26,12 @@ public class ProjectsController(IProjectService projectService) : Controller
     }
 
     [HttpGet("{projectId:int}")]
-    public async Task<IActionResult> Details(int teamId, int projectId, CancellationToken cancellationToken)
+    public async Task<IActionResult> Details(
+        int teamId,
+        int projectId,
+        TaskFlow.Data.Models.Enums.TaskItemStatus? status,
+        TaskFlow.Data.Models.Enums.TaskPriority? priority,
+        CancellationToken cancellationToken)
     {
         string? userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         if (string.IsNullOrWhiteSpace(userId))
@@ -35,7 +40,7 @@ public class ProjectsController(IProjectService projectService) : Controller
         }
 
         ProjectDetailsViewModel? viewModel = await projectService
-            .GetProjectDetailsAsync(teamId, projectId, userId, cancellationToken);
+            .GetProjectDetailsAsync(teamId, projectId, userId, status, priority, cancellationToken);
 
         return viewModel is null ? NotFound() : View(viewModel);
     }

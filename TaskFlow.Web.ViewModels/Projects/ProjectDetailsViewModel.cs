@@ -24,6 +24,10 @@ public class ProjectDetailsViewModel
 
     public bool CanCreateTasks { get; set; }
 
+    public TaskItemStatus? StatusFilter { get; set; }
+
+    public TaskPriority? PriorityFilter { get; set; }
+
     public IReadOnlyCollection<ProjectTaskItemViewModel> Tasks { get; set; }
         = Array.Empty<ProjectTaskItemViewModel>();
 }
