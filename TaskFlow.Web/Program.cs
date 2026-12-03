@@ -37,6 +37,11 @@ var app = builder.Build();
 
 await IdentityRoleSeeder.SeedAsync(app.Services);
 
+if (app.Environment.IsDevelopment())
+{
+    await DevelopmentUserSeeder.SeedAsync(app.Services);
+}
+
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
 {
@@ -51,6 +56,10 @@ app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapStaticAssets();
+
+app.MapControllerRoute(
+    name: "areas",
+    pattern: "{area:exists}/{controller=Dashboard}/{action=Index}/{id?}");
 
 app.MapControllerRoute(
     name: "default",

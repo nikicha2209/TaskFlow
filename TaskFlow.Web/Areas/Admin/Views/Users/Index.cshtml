@@ -1,0 +1,17 @@
+@model IReadOnlyCollection<AdminUserListViewModel>
+@{
+    ViewData["Title"] = "Users";
+}
+<div class="container">
+    <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="back-link">&larr; Administration</a>
+    <div class="page-header"><div><h1>Registered users</h1><p>@Model.Count users</p></div></div>
+    <div class="table-responsive"><table class="table table-hover align-middle bg-white">
+        <thead><tr><th>Name</th><th>Email</th><th>Registered</th></tr></thead>
+        <tbody>
+        @foreach (var user in Model)
+        {
+            <tr><td>@user.Name</td><td>@user.Email</td><td>@user.CreatedOn.ToString("MMM d, yyyy")</td></tr>
+        }
+        </tbody>
+    </table></div>
+</div>

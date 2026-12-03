@@ -1,0 +1,17 @@
+@model IReadOnlyCollection<AdminProjectListViewModel>
+@{
+    ViewData["Title"] = "Projects";
+}
+<div class="container">
+    <a asp-area="Admin" asp-controller="Dashboard" asp-action="Index" class="back-link">&larr; Administration</a>
+    <div class="page-header"><div><h1>Projects</h1><p>Projects across all teams.</p></div></div>
+    <div class="table-responsive"><table class="table table-hover align-middle bg-white">
+        <thead><tr><th>Project</th><th>Team</th><th>Owner</th><th>Tasks</th><th>Deadline</th></tr></thead>
+        <tbody>
+        @foreach (var project in Model)
+        {
+            <tr><td>@project.Name</td><td>@project.TeamName</td><td>@project.OwnerName</td><td>@project.TaskCount</td><td>@(project.Deadline?.ToString("MMM d, yyyy") ?? "Not set")</td></tr>
+        }
+        </tbody>
+    </table></div>
+</div>
