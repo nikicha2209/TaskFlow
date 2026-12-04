@@ -96,6 +96,29 @@
                     }
                 </dl>
         </div>
+        <div class="info-panel mt-4">
+            <h2 class="h5">Recent activity</h2>
+            @if (Model.Activity.Count == 0)
+            {
+                <p class="text-muted mb-0">No activity has been recorded yet.</p>
+            }
+            else
+            {
+                <ol class="list-unstyled mb-0">
+                    @foreach (var entry in Model.Activity)
+                    {
+                        <li class="border-bottom py-2">
+                            <strong>@entry.UserName</strong> @entry.Action.ToLowerInvariant()
+                            @if (!string.IsNullOrWhiteSpace(entry.Details))
+                            {
+                                <span> — @entry.Details</span>
+                            }
+                            <div class="small text-muted">@entry.CreatedOn.ToLocalTime().ToString("g")</div>
+                        </li>
+                    }
+                </ol>
+            }
+        </div>
     </aside>
 </div>
 </div>

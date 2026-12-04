@@ -9,7 +9,8 @@ namespace TaskFlow.Services;
 
 public class TaskService(
     IProjectRepository projectRepository,
-    ITaskRepository taskRepository) : ITaskService
+    ITaskRepository taskRepository,
+    IActivityLogService activityLogService) : ITaskService
 {
     public Task<bool> CanAccessProjectAsync(
         int teamId,
@@ -95,6 +96,7 @@ public class TaskService(
 
         await taskRepository.AddAsync(task, cancellationToken);
         await taskRepository.SaveChangesAsync(cancellationToken);
+        await activityLogService.LogAsync(projectId, creatorId, "Created task", task.Title, cancellationToken);
 
         return task.Id;
     }
@@ -131,6 +133,7 @@ public class TaskService(
         task.AssigneeId = inputModel.AssigneeId;
         task.UpdatedOn = DateTime.UtcNow;
         await taskRepository.SaveChangesAsync(cancellationToken);
+        await activityLogService.LogAsync(projectId, userId, "Updated task", task.Title, cancellationToken);
         return true;
     }
 
@@ -170,6 +173,7 @@ public class TaskService(
         if (task is null) return false;
         taskRepository.Remove(task);
         await taskRepository.SaveChangesAsync(cancellationToken);
+        await activityLogService.LogAsync(projectId, userId, "Deleted task", task.Title, cancellationToken);
         return true;
     }
 }

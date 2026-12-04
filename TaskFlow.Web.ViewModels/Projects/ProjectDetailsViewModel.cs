@@ -30,6 +30,9 @@ public class ProjectDetailsViewModel
 
     public IReadOnlyCollection<ProjectTaskItemViewModel> Tasks { get; set; }
         = Array.Empty<ProjectTaskItemViewModel>();
+
+    public IReadOnlyCollection<ProjectActivityViewModel> Activity { get; set; }
+        = Array.Empty<ProjectActivityViewModel>();
 }
 
 public class ProjectTaskItemViewModel
