@@ -6,7 +6,7 @@ using TaskFlow.Web.ViewModels.Tasks;
 
 namespace TaskFlow.Services;
 
-public class SubtaskService(ITaskRepository taskRepository, ISubtaskRepository subtaskRepository) : ISubtaskService
+public class SubtaskService(ITaskRepository taskRepository, ISubtaskRepository subtaskRepository, IActivityLogService activityLogService) : ISubtaskService
 {
     public async Task<bool> AddAsync(int teamId, int projectId, int taskId, string userId, SubtaskCreateInputModel input, CancellationToken cancellationToken = default)
     {
@@ -18,6 +18,7 @@ public class SubtaskService(ITaskRepository taskRepository, ISubtaskRepository s
             Description = string.IsNullOrWhiteSpace(input.Description) ? null : input.Description.Trim()
         }, cancellationToken);
         await subtaskRepository.SaveChangesAsync(cancellationToken);
+        await activityLogService.LogAsync(projectId, userId, "Added a subtask", input.Title.Trim(), cancellationToken);
         return true;
     }
 
@@ -29,6 +30,7 @@ public class SubtaskService(ITaskRepository taskRepository, ISubtaskRepository s
         if (subtask is null) return false;
         subtask.IsCompleted = isCompleted;
         await subtaskRepository.SaveChangesAsync(cancellationToken);
+        await activityLogService.LogAsync(projectId, userId, isCompleted ? "Completed a subtask" : "Reopened a subtask", subtask.Title, cancellationToken);
         return true;
     }
 

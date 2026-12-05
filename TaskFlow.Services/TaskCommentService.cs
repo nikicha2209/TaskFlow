@@ -6,7 +6,7 @@ using TaskFlow.Web.ViewModels.Tasks;
 
 namespace TaskFlow.Services;
 
-public class TaskCommentService(ITaskRepository taskRepository, ICommentRepository commentRepository) : ITaskCommentService
+public class TaskCommentService(ITaskRepository taskRepository, ICommentRepository commentRepository, IActivityLogService activityLogService) : ITaskCommentService
 {
     public async Task<TaskDetailsViewModel?> GetTaskDetailsAsync(int teamId, int projectId, int taskId, string userId, CancellationToken cancellationToken = default)
     {
@@ -45,6 +45,7 @@ public class TaskCommentService(ITaskRepository taskRepository, ICommentReposito
             TaskItemId = taskId, AuthorId = userId, Content = inputModel.Content.Trim()
         }, cancellationToken);
         await commentRepository.SaveChangesAsync(cancellationToken);
+        await activityLogService.LogAsync(projectId, userId, "Added a comment", "Task #" + taskId, cancellationToken);
         return true;
     }
 }

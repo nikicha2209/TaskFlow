@@ -9,7 +9,9 @@ namespace TaskFlow.Services;
 
 public class ProjectService(
     IProjectRepository projectRepository,
-    ITeamRepository teamRepository) : IProjectService
+    ITeamRepository teamRepository,
+    IActivityLogRepository activityLogRepository,
+    IActivityLogService activityLogService) : IProjectService
 {
     public async Task<ProjectIndexViewModel?> GetTeamProjectsAsync(
         int teamId,
@@ -90,7 +92,7 @@ public class ProjectService(
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(userId);
 
-        return await projectRepository
+        ProjectDetailsViewModel? details = await projectRepository
             .GetAllAttached()
             .AsNoTracking()
             .Where(project => project.Id == projectId
@@ -130,6 +132,25 @@ public class ProjectService(
                     .ToArray()
             })
             .SingleOrDefaultAsync(cancellationToken);
+
+        if (details is not null)
+        {
+            details.Activity = await activityLogRepository.GetAllAttached()
+                .AsNoTracking()
+                .Where(entry => entry.ProjectId == projectId)
+                .OrderByDescending(entry => entry.CreatedOn)
+                .Take(15)
+                .Select(entry => new ProjectActivityViewModel
+                {
+                    UserName = entry.User.FirstName + " " + entry.User.LastName,
+                    Action = entry.Action,
+                    Details = entry.Details,
+                    CreatedOn = entry.CreatedOn
+                })
+                .ToArrayAsync(cancellationToken);
+        }
+
+        return details;
     }
 
     public async Task<int?> CreateProjectAsync(
@@ -171,6 +192,7 @@ public class ProjectService(
 
         await projectRepository.AddAsync(project, cancellationToken);
         await projectRepository.SaveChangesAsync(cancellationToken);
+        await activityLogService.LogAsync(project.Id, ownerId, "Created project", project.Name, cancellationToken);
 
         return project.Id;
     }
