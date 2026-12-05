@@ -1,42 +1,61 @@
 @{
     ViewData["Title"] = "Home";
+    bool isSignedIn = User.Identity?.IsAuthenticated == true;
 }
 
-<div class="container">
-    <section class="home-intro" aria-labelledby="home-heading">
-        <div class="row align-items-center g-4">
-            <div class="col-lg-8">
-                <p class="text-uppercase small fw-semibold text-muted mb-2">Team project management</p>
-                <h1 id="home-heading">Keep your team's work organized.</h1>
-                <p>TaskFlow brings teams, projects and tasks together so everyone can see what needs to be done and who is working on it.</p>
-                @if (User.Identity?.IsAuthenticated == true)
-                {
-                    <a asp-controller="Teams" asp-action="Index" class="btn btn-primary">Open my teams</a>
-                }
-                else
-                {
-                    <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-primary">Create an account</a>
-                    <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-outline-secondary ms-2">Sign in</a>
-                }
-            </div>
-            <div class="col-lg-4 d-none d-lg-block">
-                <div class="home-note">
-                    <h2 class="h6">A clear structure</h2>
-                    <p class="mb-0">Teams hold projects. Projects hold tasks. Each task has an owner, status and priority.</p>
+<div class="container py-4 py-lg-5">
+    <section class="bg-success-subtle rounded-4 px-4 py-5 px-md-5 text-center mb-5">
+        <div class="row">
+            <div class="col-lg-9 col-xl-8 mx-auto">
+                <p class="text-success-emphasis fw-semibold mb-3">TaskFlow</p>
+                <h1 class="display-5 fw-bold text-body-emphasis mb-3">Keep your team's work in one place.</h1>
+                <p class="lead text-secondary mb-4">Create a team, organize projects and keep track of the tasks that need to get done.</p>
+                <div class="d-flex flex-wrap justify-content-center gap-2">
+                    @if (isSignedIn)
+                    {
+                        <a asp-controller="Teams" asp-action="Index" class="btn btn-primary px-4">Open my teams</a>
+                    }
+                    else
+                    {
+                        <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-primary px-4">Create an account</a>
+                        <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-outline-secondary px-4">Sign in</a>
+                    }
                 </div>
             </div>
         </div>
     </section>
 
-    <section class="home-section" aria-labelledby="workflow-heading">
-        <div class="mb-3">
-            <h2 id="workflow-heading" class="h4 mb-1">How work is organized</h2>
-            <p class="text-muted mb-0">Start with a team, then add projects and the tasks needed to complete them.</p>
+    <section aria-labelledby="features-heading">
+        <div class="mb-4">
+            <h2 id="features-heading" class="h3 mb-2">What you can do</h2>
+            <p class="text-secondary mb-0">The basics to help your team stay organized.</p>
         </div>
-        <div class="row g-3">
-            <div class="col-12 col-md-4"><article class="home-step"><h3>Teams</h3><p>Invite people and manage membership in one shared workspace.</p></article></div>
-            <div class="col-12 col-md-4"><article class="home-step"><h3>Projects</h3><p>Group related work under a team and set a deadline when needed.</p></article></div>
-            <div class="col-12 col-md-4"><article class="home-step"><h3>Tasks</h3><p>Break projects down into clear actions, with a status and priority for each.</p></article></div>
+
+        <div class="row row-cols-1 row-cols-md-3 g-3">
+            <div class="col">
+                <article class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h3 class="h5 mb-2">Create a team</h3>
+                        <p class="card-text text-secondary mb-0">Set up a shared space and invite the people you work with.</p>
+                    </div>
+                </article>
+            </div>
+            <div class="col">
+                <article class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h3 class="h5 mb-2">Organize projects</h3>
+                        <p class="card-text text-secondary mb-0">Keep related work together and add a deadline when you need one.</p>
+                    </div>
+                </article>
+            </div>
+            <div class="col">
+                <article class="card h-100 border-0 shadow-sm">
+                    <div class="card-body p-4">
+                        <h3 class="h5 mb-2">Track tasks</h3>
+                        <p class="card-text text-secondary mb-0">Assign tasks, set priorities and update their status as work progresses.</p>
+                    </div>
+                </article>
+            </div>
         </div>
     </section>
 </div>
