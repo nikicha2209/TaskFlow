@@ -1,0 +1,15 @@
+@model TaskFlow.Web.Models.ErrorViewModel
+@{
+    ViewData["Title"] = "Something went wrong";
+}
+
+<div class="container error-page">
+    <p class="error-code">500 · SERVER ERROR</p>
+    <h1>Something went wrong.</h1>
+    <p class="error-description">We couldn't complete your request. Please try again in a moment.</p>
+    @if (Model.ShowRequestId)
+    {
+        <p class="error-request">Reference: <code>@Model.RequestId</code></p>
+    }
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary">Back to home</a>
+</div>
