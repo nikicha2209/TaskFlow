@@ -39,9 +39,8 @@
             @foreach (var subtask in Model.Subtasks)
             {
                 <div class="subtask-row">
-                    <form asp-controller="Subtasks" asp-action="SetCompletion" asp-route-teamId="@Model.TeamId" asp-route-projectId="@Model.ProjectId" asp-route-taskId="@Model.Id" asp-route-subtaskId="@subtask.Id" method="post" class="d-flex align-items-start gap-2 flex-grow-1">
-                        <input type="hidden" name="isCompleted" value="@(!subtask.IsCompleted)" />
-                        <button type="submit" class="btn btn-sm @(subtask.IsCompleted ? "btn-outline-secondary" : "btn-outline-primary")">@(subtask.IsCompleted ? "Reopen" : "Complete")</button>
+                    <form asp-route="SetSubtaskCompletion" asp-route-teamId="@Model.TeamId" asp-route-projectId="@Model.ProjectId" asp-route-taskId="@Model.Id" asp-route-subtaskId="@subtask.Id" method="post" class="d-flex align-items-start gap-2 flex-grow-1">
+                        <button type="submit" name="isCompleted" value="@(subtask.IsCompleted ? "false" : "true")" class="btn btn-sm @(subtask.IsCompleted ? "btn-outline-secondary" : "btn-outline-primary")">@(subtask.IsCompleted ? "Reopen" : "Complete")</button>
                         <span class="@(subtask.IsCompleted ? "text-decoration-line-through text-muted" : "")">
                             <strong>@subtask.Title</strong>
                             @if (!string.IsNullOrWhiteSpace(subtask.Description)) { <span class="d-block small text-muted">@subtask.Description</span> }

@@ -29,7 +29,7 @@ public class SubtasksController(ISubtaskService subtaskService, ITaskCommentServ
         return RedirectToAction("Details", "TaskComments", new { teamId, projectId, taskId });
     }
 
-    [HttpPost("{subtaskId:int}/completion")]
+    [HttpPost("{subtaskId:int}/completion", Name = "SetSubtaskCompletion")]
     [ValidateAntiForgeryToken]
     public async Task<IActionResult> SetCompletion(int teamId, int projectId, int taskId, int subtaskId, bool isCompleted, CancellationToken cancellationToken)
     {
