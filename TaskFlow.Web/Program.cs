@@ -40,6 +40,7 @@ await IdentityRoleSeeder.SeedAsync(app.Services);
 if (app.Environment.IsDevelopment())
 {
     await DevelopmentUserSeeder.SeedAsync(app.Services);
+    await DevelopmentDataSeeder.SeedAsync(app.Services);
 }
 
 // Configure the HTTP request pipeline.
