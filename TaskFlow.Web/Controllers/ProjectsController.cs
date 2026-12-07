@@ -28,7 +28,7 @@ public class ProjectsController(IProjectService projectService) : Controller
         return viewModel is null ? NotFound() : View(viewModel);
     }
 
-    [HttpGet("{projectId:int}")]
+    [HttpGet("{projectId:int}", Name = "ProjectDetails")]
     public async Task<IActionResult> Details(
         int teamId,
         int projectId,
