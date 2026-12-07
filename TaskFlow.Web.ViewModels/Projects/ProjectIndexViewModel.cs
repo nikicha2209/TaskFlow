@@ -1,3 +1,5 @@
+using TaskFlow.Web.ViewModels.Common;
+
 namespace TaskFlow.Web.ViewModels.Projects;
 
 public class ProjectIndexViewModel
@@ -10,4 +12,6 @@ public class ProjectIndexViewModel
 
     public IReadOnlyCollection<ProjectListItemViewModel> Projects { get; set; }
         = Array.Empty<ProjectListItemViewModel>();
+
+    public PaginationViewModel Pagination { get; set; } = new();
 }

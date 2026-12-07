@@ -11,7 +11,10 @@ namespace TaskFlow.Web.Controllers;
 public class ProjectsController(IProjectService projectService) : Controller
 {
     [HttpGet]
-    public async Task<IActionResult> Index(int teamId, CancellationToken cancellationToken)
+    public async Task<IActionResult> Index(
+        int teamId,
+        int page = 1,
+        CancellationToken cancellationToken = default)
     {
         string? userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         if (string.IsNullOrWhiteSpace(userId))
@@ -20,7 +23,7 @@ public class ProjectsController(IProjectService projectService) : Controller
         }
 
         ProjectIndexViewModel? viewModel = await projectService
-            .GetTeamProjectsAsync(teamId, userId, cancellationToken);
+            .GetTeamProjectsAsync(teamId, userId, page, cancellationToken);
 
         return viewModel is null ? NotFound() : View(viewModel);
     }
@@ -29,9 +32,10 @@ public class ProjectsController(IProjectService projectService) : Controller
     public async Task<IActionResult> Details(
         int teamId,
         int projectId,
-        TaskFlow.Data.Models.Enums.TaskItemStatus? status,
-        TaskFlow.Data.Models.Enums.TaskPriority? priority,
-        CancellationToken cancellationToken)
+        TaskFlow.Data.Models.Enums.TaskItemStatus? statusFilter,
+        TaskFlow.Data.Models.Enums.TaskPriority? priorityFilter,
+        int page = 1,
+        CancellationToken cancellationToken = default)
     {
         string? userId = User.FindFirstValue(ClaimTypes.NameIdentifier);
         if (string.IsNullOrWhiteSpace(userId))
@@ -40,7 +44,7 @@ public class ProjectsController(IProjectService projectService) : Controller
         }
 
         ProjectDetailsViewModel? viewModel = await projectService
-            .GetProjectDetailsAsync(teamId, projectId, userId, status, priority, cancellationToken);
+            .GetProjectDetailsAsync(teamId, projectId, userId, statusFilter, priorityFilter, page, cancellationToken);
 
         return viewModel is null ? NotFound() : View(viewModel);
     }

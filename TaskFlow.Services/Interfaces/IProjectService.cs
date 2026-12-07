@@ -8,6 +8,7 @@ public interface IProjectService
     Task<ProjectIndexViewModel?> GetTeamProjectsAsync(
         int teamId,
         string userId,
+        int page = 1,
         CancellationToken cancellationToken = default);
 
     Task<ProjectDetailsViewModel?> GetProjectDetailsAsync(
@@ -16,6 +17,7 @@ public interface IProjectService
         string userId,
         TaskItemStatus? status = null,
         TaskPriority? priority = null,
+        int page = 1,
         CancellationToken cancellationToken = default);
 
     Task<bool> CanManageProjectsAsync(

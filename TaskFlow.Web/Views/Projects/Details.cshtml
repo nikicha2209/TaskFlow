@@ -74,6 +74,26 @@
                     }
                 </div>
             }
+            @if (Model.Pagination.TotalPages > 1)
+            {
+                <nav class="mt-3" aria-label="Task pages">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item @(!Model.Pagination.HasPreviousPage ? "disabled" : string.Empty)">
+                            <a class="page-link" asp-action="Details" asp-route-teamId="@Model.TeamId" asp-route-projectId="@Model.Id" asp-route-statusFilter="@Model.StatusFilter" asp-route-priorityFilter="@Model.PriorityFilter" asp-route-page="@(Model.Pagination.CurrentPage - 1)">Previous</a>
+                        </li>
+                        @for (int pageNumber = 1; pageNumber <= Model.Pagination.TotalPages; pageNumber++)
+                        {
+                            <li class="page-item @(pageNumber == Model.Pagination.CurrentPage ? "active" : string.Empty)">
+                                <a class="page-link" asp-action="Details" asp-route-teamId="@Model.TeamId" asp-route-projectId="@Model.Id" asp-route-statusFilter="@Model.StatusFilter" asp-route-priorityFilter="@Model.PriorityFilter" asp-route-page="@pageNumber" aria-current="@(pageNumber == Model.Pagination.CurrentPage ? "page" : null)">@pageNumber</a>
+                            </li>
+                        }
+                        <li class="page-item @(!Model.Pagination.HasNextPage ? "disabled" : string.Empty)">
+                            <a class="page-link" asp-action="Details" asp-route-teamId="@Model.TeamId" asp-route-projectId="@Model.Id" asp-route-statusFilter="@Model.StatusFilter" asp-route-priorityFilter="@Model.PriorityFilter" asp-route-page="@(Model.Pagination.CurrentPage + 1)">Next</a>
+                        </li>
+                    </ul>
+                </nav>
+                <p class="small text-muted text-center">Showing @Model.Pagination.FirstItemNumber–@Model.Pagination.LastItemNumber of @Model.Pagination.TotalItems tasks</p>
+            }
         </div>
     </section>
 

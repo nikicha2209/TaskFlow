@@ -3,6 +3,8 @@ using TaskFlow.Data.Models;
 using TaskFlow.Data.Models.Enums;
 using TaskFlow.Data.Repository.Interfaces;
 using TaskFlow.Services.Interfaces;
+using TaskFlow.Web.ViewModels.Common;
+using TaskFlow.Web.ViewModels.Common.Constants;
 using TaskFlow.Web.ViewModels.Projects;
 
 namespace TaskFlow.Services;
@@ -16,6 +18,7 @@ public class ProjectService(
     public async Task<ProjectIndexViewModel?> GetTeamProjectsAsync(
         int teamId,
         string userId,
+        int page = 1,
         CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(userId);
@@ -40,11 +43,19 @@ public class ProjectService(
             return null;
         }
 
-        ProjectListItemViewModel[] projects = await projectRepository
+        IQueryable<Project> projectsQuery = projectRepository
             .GetAllAttached()
             .AsNoTracking()
-            .Where(project => project.TeamId == teamId)
+            .Where(project => project.TeamId == teamId);
+
+        int totalProjects = await projectsQuery.CountAsync(cancellationToken);
+        PaginationViewModel pagination = PaginationViewModel.Create(totalProjects, page);
+
+        ProjectListItemViewModel[] projects = await projectsQuery
             .OrderBy(project => project.Name)
+            .ThenBy(project => project.Id)
+            .Skip((pagination.CurrentPage - 1) * PaginationConstants.DefaultPageSize)
+            .Take(PaginationConstants.DefaultPageSize)
             .Select(project => new ProjectListItemViewModel
             {
                 Id = project.Id,
@@ -61,7 +72,8 @@ public class ProjectService(
             TeamId = teamId,
             TeamName = teamAccess.Name,
             CanCreateProjects = teamAccess.CanCreateProjects,
-            Projects = projects
+            Projects = projects,
+            Pagination = pagination
         };
     }
 
@@ -88,6 +100,7 @@ public class ProjectService(
         string userId,
         TaskItemStatus? status = null,
         TaskPriority? priority = null,
+        int page = 1,
         CancellationToken cancellationToken = default)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(userId);
@@ -111,30 +124,47 @@ public class ProjectService(
                 UpdatedOn = project.UpdatedOn,
                 CanCreateTasks = true,
                 StatusFilter = status,
-                PriorityFilter = priority,
-                Tasks = project.Tasks
-                    .Where(task => (!status.HasValue || task.Status == status.Value)
-                        && (!priority.HasValue || task.Priority == priority.Value))
-                    .OrderBy(task => task.DueDate)
-                    .ThenBy(task => task.Title)
-                    .Select(task => new ProjectTaskItemViewModel
-                    {
-                        Id = task.Id,
-                        Title = task.Title,
-                        Status = task.Status,
-                        Priority = task.Priority,
-                        DueDate = task.DueDate,
-                        AssigneeName = task.Assignee == null
-                            ? null
-                            : task.Assignee.FirstName + " " + task.Assignee.LastName,
-                        CanDelete = task.CreatedById == userId || project.Team.Members.Any(member => member.UserId == userId && (member.Role == TeamRole.Owner || member.Role == TeamRole.Manager))
-                    })
-                    .ToArray()
+                PriorityFilter = priority
             })
             .SingleOrDefaultAsync(cancellationToken);
 
         if (details is not null)
         {
+            IQueryable<TaskItem> filteredTasksQuery = projectRepository
+                .GetAllAttached()
+                .AsNoTracking()
+                .Where(project => project.Id == projectId
+                    && project.TeamId == teamId
+                    && project.Team.Members.Any(member => member.UserId == userId))
+                .SelectMany(project => project.Tasks)
+                .Where(task => (!status.HasValue || task.Status == status.Value)
+                    && (!priority.HasValue || task.Priority == priority.Value));
+
+            int totalTasks = await filteredTasksQuery.CountAsync(cancellationToken);
+            PaginationViewModel pagination = PaginationViewModel.Create(totalTasks, page);
+
+            details.Pagination = pagination;
+            details.Tasks = await filteredTasksQuery
+                .OrderBy(task => task.DueDate)
+                .ThenBy(task => task.Title)
+                .ThenBy(task => task.Id)
+                .Skip((pagination.CurrentPage - 1) * PaginationConstants.DefaultPageSize)
+                .Take(PaginationConstants.DefaultPageSize)
+                .Select(task => new ProjectTaskItemViewModel
+                {
+                    Id = task.Id,
+                    Title = task.Title,
+                    Status = task.Status,
+                    Priority = task.Priority,
+                    DueDate = task.DueDate,
+                    AssigneeName = task.Assignee == null
+                        ? null
+                        : task.Assignee.FirstName + " " + task.Assignee.LastName,
+                    CanDelete = task.CreatedById == userId || task.Project.Team.Members.Any(member =>
+                        member.UserId == userId && (member.Role == TeamRole.Owner || member.Role == TeamRole.Manager))
+                })
+                .ToArrayAsync(cancellationToken);
+
             details.Activity = await activityLogRepository.GetAllAttached()
                 .AsNoTracking()
                 .Where(entry => entry.ProjectId == projectId)
