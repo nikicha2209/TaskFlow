@@ -7,6 +7,7 @@ using TaskFlow.Data.Repository.Interfaces;
 using TaskFlow.Services.Interfaces;
 using TaskFlow.Web.Infrastructure.Identity;
 using TaskFlow.Web.Infrastructure.Extensions;
+using TaskFlow.Web.Common.Constants;
 
 var builder = WebApplication.CreateBuilder(args);
 var connectionString = builder.Configuration.GetConnectionString("DefaultConnection")
@@ -21,10 +22,12 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services
     .AddDefaultIdentity<ApplicationUser>(options =>
     {
-        options.Password.RequireUppercase = false;
-        options.Password.RequireLowercase = true;
-        options.Password.RequireDigit = false;
-        options.Password.RequireNonAlphanumeric = false;
+        options.Password.RequiredLength = PasswordPolicyConstants.RequiredLength;
+        options.Password.RequiredUniqueChars = PasswordPolicyConstants.RequiredUniqueChars;
+        options.Password.RequireDigit = PasswordPolicyConstants.RequireDigit;
+        options.Password.RequireLowercase = PasswordPolicyConstants.RequireLowercase;
+        options.Password.RequireNonAlphanumeric = PasswordPolicyConstants.RequireNonAlphanumeric;
+        options.Password.RequireUppercase = PasswordPolicyConstants.RequireUppercase;
     })
     .AddRoles<IdentityRole>()
     .AddEntityFrameworkStores<ApplicationDbContext>();

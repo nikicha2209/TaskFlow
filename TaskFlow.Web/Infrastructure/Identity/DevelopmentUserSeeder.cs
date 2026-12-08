@@ -7,7 +7,7 @@ namespace TaskFlow.Web.Infrastructure.Identity;
 
 public static class DevelopmentUserSeeder
 {
-    private const string DemoPassword = "taskflow123";
+    private const string DemoPassword = "TaskFlow123!";
 
     private static readonly (string Email, string FirstName, string LastName, string[] Roles)[] Users =
     [
