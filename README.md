@@ -47,6 +47,13 @@ The solution separates persistence, business logic, presentation models, and the
 
 Services depend on repository interfaces. Controllers use services and view models instead of accessing entity models directly.
 
+### Design decisions
+
+- The solution separates persistence, business rules, and MVC presentation so each layer has a focused responsibility.
+- Services own access checks and business operations; controllers handle HTTP requests and pass validated input models.
+- View models keep EF Core entities out of forms and page responses.
+- Repositories isolate EF Core queries from the service layer and make service behavior straightforward to unit test.
+
 ## Requirements
 
 - .NET 10 SDK
@@ -112,6 +119,8 @@ dotnet test TaskFlow.Tests/TaskFlow.Tests.csproj
 ```
 
 The tests use NUnit fixtures, strict Moq repository mocks, and MockQueryable for asynchronous EF Core LINQ operations. They cover service behavior such as access rules, input handling, role checks, and task/project operations.
+
+The current test suite contains 37 unit tests. Coverlet measured 79.2% line coverage for `TaskFlow.Services`, above the 65% requirement for service business logic.
 
 ## Demonstration video
 
