@@ -23,11 +23,11 @@ TaskFlow is a team task-management web application built with ASP.NET Core MVC. 
 ### Teams
 ![Teams page](docs/screenshots/teams.png)
 
-### Project tasks
-![Project tasks page](docs/screenshots/projects.png)
+### Team projects
+![Team projects page](docs/screenshots/projects.png)
 
-### Task details
-![Task details page](docs/screenshots/task-details.png)
+### Project task list
+![Project task list page](docs/screenshots/task-details.png)
 
 ### Admin dashboard
 ![Admin dashboard](docs/screenshots/admin-dashboard.png)
@@ -51,22 +51,23 @@ Services depend on repository interfaces. Controllers use services and view mode
 
 - .NET 10 SDK
 - Microsoft SQL Server
-- Visual Studio 2022, JetBrains Rider, or the .NET CLI
+- Visual Studio 2026 (18.0 or later), a .NET 10-compatible JetBrains Rider version, or the .NET CLI
 
 ## Setup
 
 1. Clone the repository and open `TaskFlow.slnx`.
-2. Configure a SQL Server connection string without committing credentials:
+2. The default connection uses Windows SQL Server LocalDB. For another SQL Server instance, configure a connection string without committing credentials:
 
    ```powershell
    dotnet user-secrets init --project TaskFlow.Web
    dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=YOUR_SERVER;Database=TaskFlow;Trusted_Connection=True;TrustServerCertificate=True" --project TaskFlow.Web
    ```
 
-3. Apply the EF Core migrations from Visual Studio's Package Manager Console:
+3. Restore packages and apply migrations from the repository root (install it once with dotnet tool install --global dotnet-ef --version 10.0.15):
 
    ```powershell
-   Update-Database -Project TaskFlow.Data -StartupProject TaskFlow.Web
+   dotnet restore TaskFlow.slnx
+   dotnet ef database update --project TaskFlow.Data --startup-project TaskFlow.Web
    ```
 
    The `TaskFlow.Data` project contains the migrations; `TaskFlow.Web` is the startup project that supplies the database configuration.
@@ -74,7 +75,7 @@ Services depend on repository interfaces. Controllers use services and view mode
 4. Run the application:
 
    ```powershell
-   dotnet run --project TaskFlow.Web
+   dotnet run --project TaskFlow.Web --launch-profile https
    ```
 
    The HTTPS launch profile uses `https://localhost:7087`.
@@ -90,6 +91,8 @@ When the application runs in the `Development` environment, it creates the follo
 | `ivan@taskflow.local` | User |
 
 The development-only password for these accounts is `TaskFlow123!`. Development startup also seeds a sample team owned by Maria, a project, seven tasks, subtasks, a comment, and an activity entry. This sample data is created once and is not seeded in other environments.
+
+Sign in as Maria to explore the sample project. Ivan can be added to her team through Members. Use the administrator account for the Admin dashboard.
 
 ## Validation and security
 
