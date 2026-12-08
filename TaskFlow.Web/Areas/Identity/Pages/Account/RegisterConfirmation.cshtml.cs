@@ -6,7 +6,6 @@ using System.Text;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Identity;
-using Microsoft.AspNetCore.Identity.UI.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;
 using Microsoft.AspNetCore.WebUtilities;
@@ -18,12 +17,12 @@ namespace TaskFlow.Web.Areas.Identity.Pages.Account;
 public class RegisterConfirmationModel : PageModel
 {
     private readonly UserManager<ApplicationUser> _userManager;
-    private readonly IEmailSender _sender;
+    private readonly IWebHostEnvironment _environment;
 
-    public RegisterConfirmationModel(UserManager<ApplicationUser> userManager, IEmailSender sender)
+    public RegisterConfirmationModel(UserManager<ApplicationUser> userManager, IWebHostEnvironment environment)
     {
         _userManager = userManager;
-        _sender = sender;
+        _environment = environment;
     }
 
     /// <summary>
@@ -48,7 +47,7 @@ public class RegisterConfirmationModel : PageModel
     {
         if (email == null)
         {
-            return RedirectToPage("/Index");
+            return LocalRedirect("~/");
         }
         returnUrl = returnUrl ?? Url.Content("~/");
 
@@ -60,7 +59,7 @@ public class RegisterConfirmationModel : PageModel
 
         Email = email;
         // Once you add a real email sender, you should remove this code that lets you confirm the account
-        DisplayConfirmAccountLink = true;
+        DisplayConfirmAccountLink = _environment.IsDevelopment();
         if (DisplayConfirmAccountLink)
         {
             var userId = await _userManager.GetUserIdAsync(user);
