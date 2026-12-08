@@ -22,6 +22,8 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 builder.Services
     .AddDefaultIdentity<ApplicationUser>(options =>
     {
+        options.SignIn.RequireConfirmedAccount = false;
+        options.SignIn.RequireConfirmedEmail = false;
         options.Password.RequiredLength = PasswordPolicyConstants.RequiredLength;
         options.Password.RequiredUniqueChars = PasswordPolicyConstants.RequiredUniqueChars;
         options.Password.RequireDigit = PasswordPolicyConstants.RequireDigit;
