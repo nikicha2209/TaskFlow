@@ -20,7 +20,7 @@
             }
             <div class="form-panel mt-4">
                 <h2 class="h5">Add a comment</h2>
-                <form asp-action="Add" asp-route-teamId="@Model.TeamId" asp-route-projectId="@Model.ProjectId" asp-route-taskId="@Model.Id" method="post">
+                <form asp-controller="TaskComments" asp-action="Add" asp-route-teamId="@Model.TeamId" asp-route-projectId="@Model.ProjectId" asp-route-taskId="@Model.Id" method="post">
                     <div asp-validation-summary="ModelOnly" class="text-danger mb-2"></div>
                     <label asp-for="NewComment.Content" class="form-label"></label>
                     <textarea asp-for="NewComment.Content" class="form-control" rows="4"></textarea>
